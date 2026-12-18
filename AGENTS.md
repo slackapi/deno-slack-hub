@@ -23,9 +23,10 @@ PR template. Link to them instead of duplicating them here.
   connector function is a `DefineConnector` call in
   `src/connectors/<namespace>/functions/<name>.ts`, next to its
   `<name>_test.ts`.
-- The generator lives in `scripts/src/`: `write_typescript.ts` fetches the
-  connector schemas with the `apps.certified.schema.list` API method, and the
-  templates in `scripts/src/templates/` render each file.
+- The generator lives in `scripts/src/`: `write_typescript.ts` is the entry
+  point, `fetchCertifiedApps()` in `utils.ts` fetches the connector schemas with
+  the `apps.certified.schema.list` API method, and the templates in
+  `scripts/src/templates/` render each file.
 - Keep external imports in the deps files: `src/deps.ts` and `src/dev_deps.ts`
   for the package, `scripts/src/deps.ts` and `scripts/src/dev_deps.ts` for the
   generator. Keep explicit `.ts` extensions on relative imports.
